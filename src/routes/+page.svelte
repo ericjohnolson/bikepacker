@@ -271,7 +271,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-medium text-gray-800 truncate">{wp.name}</div>
-              <div class="text-xs text-gray-500">{wp.sym ?? 'Stop'}</div>
+              <div class="text-xs text-gray-500">{wp.sym ?? 'Waypoint'}</div>
             </div>
             <div class="text-xs font-medium shrink-0" class:text-green-700={wp.accepted} class:text-gray-400={!wp.accepted}>
               {wp.accepted ? 'Accept' : 'Reject'}
