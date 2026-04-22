@@ -24,15 +24,27 @@ export const claudeRunner: ClaudeRunner = {
       const stdoutChunks: Buffer[] = [];
       const stderrChunks: Buffer[] = [];
       let stdoutBytes = 0;
-      let capped = false;
+      let settled = false;
+
+      const timer = setTimeout(() => {
+        proc.kill();
+        settle(new Error(`Claude runner timeout after ${TIMEOUT_MS / 1000}s`));
+      }, TIMEOUT_MS);
+
+      function settle(err?: Error, value?: string): void {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (err) reject(err);
+        else resolve(value ?? '');
+      }
 
       proc.stdout?.on('data', (chunk: Buffer) => {
-        if (capped) return;
+        if (settled) return;
         stdoutBytes += chunk.length;
         if (stdoutBytes > MAX_STDOUT_BYTES) {
-          capped = true;
           proc.kill();
-          reject(new Error(`Claude runner output exceeded ${MAX_STDOUT_BYTES} bytes`));
+          settle(new Error(`Claude runner output exceeded ${MAX_STDOUT_BYTES} bytes`));
           return;
         }
         stdoutChunks.push(chunk);
@@ -42,24 +54,16 @@ export const claudeRunner: ClaudeRunner = {
         stderrChunks.push(chunk);
       });
 
-      const timer = setTimeout(() => {
-        proc.kill();
-        reject(new Error(`Claude runner timeout after ${TIMEOUT_MS / 1000}s`));
-      }, TIMEOUT_MS);
-
       proc.on('error', (err: NodeJS.ErrnoException) => {
-        clearTimeout(timer);
-        reject(spawnError(err));
+        settle(spawnError(err));
       });
 
       proc.on('close', (code: number | null) => {
-        clearTimeout(timer);
-        if (capped) return;
         if (code === 0) {
-          resolve(Buffer.concat(stdoutChunks).toString('utf-8'));
+          settle(undefined, Buffer.concat(stdoutChunks).toString('utf-8'));
         } else {
           const stderr = Buffer.concat(stderrChunks).toString('utf-8').slice(0, 500);
-          reject(new Error(`Claude runner failed with exit code ${code}: ${stderr}`));
+          settle(new Error(`Claude runner failed with exit code ${code}: ${stderr}`));
         }
       });
     });
