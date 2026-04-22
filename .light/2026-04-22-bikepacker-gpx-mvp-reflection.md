@@ -63,10 +63,10 @@ This session took an empty directory through research → plan → implement →
 
 | # | Proposal | Type | Priority | Status |
 |---|----------|------|----------|--------|
-| 1 | agent-impl YAGNI gate for architectural constraints | skill-update | P1 | **Deferred** — requires explicit authorization to edit plugin cache |
+| 1 | agent-impl YAGNI gate for architectural constraints | skill-update | P1 | **Applied** to plugin cache 1.16.0 (no commit — not a git repo; upstream PR advised for durability) |
 | 2 | Create `./CLAUDE.md` documenting project conventions | claude-md | P1 | **Applied** (commit `281798f`) |
-| 3 | `implement` skill auto-close phase-group parents | skill-update | P2 | **Deferred** — plugin cache auth |
-| 4 | `implement` skill resume-signal detection | skill-update | P2 | **Deferred** — plugin cache auth |
+| 3 | `implement` skill auto-close phase-group parents | skill-update | P2 | **Applied** to plugin cache 1.16.0 (see note on Proposal 1) |
+| 4 | `implement` skill resume-signal detection | skill-update | P2 | **Applied** to plugin cache 1.16.0 (see note on Proposal 1) |
 | 5 | Expand `.claude/settings.local.json` allowlist | settings | P3 | **Applied locally** (no commit — file is globally gitignored) |
 
 ### Proposal 1 — agent-impl YAGNI gate for architectural constraints
@@ -120,6 +120,15 @@ This session took an empty directory through research → plan → implement →
 ## Commits
 
 - `281798f` — `reflect: add project CLAUDE.md with hexagonal architecture and conventions`
-- `(this commit)` — `reflect: add session reflection for bikepacker-gpx-mvp`
+- `422dfb5` — `reflect: add session reflection for bikepacker-gpx-mvp`
+- `(next)`   — `reflect: update status table after plugin-cache proposals applied`
 
-Plugin-cache proposals (P1, P3, P4) are pending explicit user authorization since they affect tooling shared across sessions.
+## Plugin-Cache Changes (not under version control here)
+
+Applied directly to `~/.claude/plugins/cache/lightfactory/praxis/1.16.0/`:
+
+- `agents/agent-impl.md` — YAGNI pass now has two gates (tests AND architectural constraints). Includes `sanitizePreferences` as a worked example.
+- `skills/implement/SKILL.md` — Orchestration Loop step (f) now auto-closes parent phase groups when all children are done.
+- `skills/implement/SKILL.md` — Session Recovery now defines orphaned-`[DISPATCHED]` detection and the re-dispatch-vs-escalate decision.
+
+**Durability caveat:** these are local edits to a plugin cache. A plugin upgrade (e.g., to 1.17.0) will revert them. For durability, file upstream PRs against the praxis plugin repo.
