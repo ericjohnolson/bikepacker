@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Ride With GPS" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>RWGPS Sample Route</name>
+  </metadata>
+  <trk>
+    <name>RWGPS Bikepacking Route</name>
+    <trkseg>
+      <trkpt lat="45.523100" lon="-122.676300">
+        <ele>15.0</ele>
+      </trkpt>
+      <trkpt lat="45.527400" lon="-122.679500">
+        <ele>22.3</ele>
+      </trkpt>
+      <trkpt lat="45.531700" lon="-122.682700">
+        <ele>31.8</ele>
+      </trkpt>
+      <trkpt lat="45.536000" lon="-122.685900">
+        <ele>44.5</ele>
+      </trkpt>
+      <trkpt lat="45.540300" lon="-122.689100">
+        <ele>58.2</ele>
+      </trkpt>
+      <trkpt lat="45.544600" lon="-122.692300">
+        <ele>73.9</ele>
+      </trkpt>
+      <trkpt lat="45.548900" lon="-122.695500">
+        <ele>91.4</ele>
+      </trkpt>
+      <trkpt lat="45.553200" lon="-122.698700">
+        <ele>110.7</ele>
+      </trkpt>
+      <trkpt lat="45.557500" lon="-122.701900">
+        <ele>132.1</ele>
+      </trkpt>
+      <trkpt lat="45.561800" lon="-122.705100">
+        <ele>155.6</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+  <wpt lat="45.523100" lon="-122.676300">
+    <name>Water Cache</name>
+    <cmt>Community water cache, reliable year-round</cmt>
+    <sym>Drinking Water</sym>
+  </wpt>
+  <wpt lat="45.540300" lon="-122.689100">
+    <name>Resupply Stop</name>
+    <cmt>Small grocery store, open 7am-9pm daily</cmt>
+    <sym>Restaurant</sym>
+  </wpt>
+  <wpt lat="45.561800" lon="-122.705100">
+    <name>Camp End</name>
+    <cmt>Dispersed camping allowed in this area</cmt>
+    <sym>Campground</sym>
+  </wpt>
+</gpx>

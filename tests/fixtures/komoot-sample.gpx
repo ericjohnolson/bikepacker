@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Komoot" xmlns="http://www.topografix.com/GPX/1/1" xmlns:komoot="http://www.komoot.de/gpx">
+  <metadata>
+    <name>Komoot Sample Tour</name>
+  </metadata>
+  <trk>
+    <name>Komoot Tour</name>
+    <trkseg>
+      <trkpt lat="48.137200" lon="11.575500">
+        <ele>520.0</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.141800" lon="11.580200">
+        <ele>535.5</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.146400" lon="11.584900">
+        <ele>551.3</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.151000" lon="11.589600">
+        <ele>568.8</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.155600" lon="11.594300">
+        <ele>582.1</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.160200" lon="11.599000">
+        <ele>597.4</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.164800" lon="11.603700">
+        <ele>613.9</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.169400" lon="11.608400">
+        <ele>629.2</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.174000" lon="11.613100">
+        <ele>645.7</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.178600" lon="11.617800">
+        <ele>661.0</ele>
+        <extensions>
+          <komoot:type>CYCLING_TOUR</komoot:type>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+  <wpt lat="48.137200" lon="11.575500">
+    <name>Trailhead</name>
+    <sym>Lodging</sym>
+  </wpt>
+</gpx>
