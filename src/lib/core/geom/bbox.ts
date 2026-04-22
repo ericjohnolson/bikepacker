@@ -7,6 +7,11 @@ export interface Bbox {
   maxLng: number;
 }
 
+/**
+ * Precondition: `track` must be non-empty. Reads `track[0]` without a guard —
+ * callers at the feature boundary (e.g. `curateStops`) must reject empty tracks
+ * before reaching here.
+ */
 export function computeBbox(track: TrackPoint[]): Bbox {
   let minLat = track[0].lat;
   let maxLat = track[0].lat;
